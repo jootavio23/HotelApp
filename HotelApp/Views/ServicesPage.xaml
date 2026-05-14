@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HotelApp.Views.ServicesPage"
+             BackgroundColor="#F5F4EF"
+             Title="Serviços">
+
+    <ScrollView>
+        <StackLayout Padding="25" Spacing="20">
+            <Label Text="Explorar" FontSize="32" FontAttributes="Bold" TextColor="#2D3A1F" />
+            <Label Text="Descubra o melhor de Brotas para você." TextColor="Gray" />
+
+            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                <HorizontalStackLayout Spacing="10">
+                    <Button Text="Todos" Clicked="OnFilterClicked" CommandParameter="Todos" BackgroundColor="#6B7B4E" TextColor="White" WidthRequest="100" />
+                    <Button Text="Gastronomia" Clicked="OnFilterClicked" CommandParameter="Gastronomia" BackgroundColor="White" TextColor="#2D3A1F" WidthRequest="120" />
+                    <Button Text="Lazer" Clicked="OnFilterClicked" CommandParameter="Lazer" BackgroundColor="White" TextColor="#2D3A1F" WidthRequest="100" />
+                    <Button Text="Bem-estar" Clicked="OnFilterClicked" CommandParameter="Bem-estar" BackgroundColor="White" TextColor="#2D3A1F" WidthRequest="110" />
+                </HorizontalStackLayout>
+            </ScrollView>
+
+            <VerticalStackLayout Spacing="20">
+
+                <VerticalStackLayout x:Name="GroupGastronomia">
+                    <Frame BackgroundColor="White" Padding="0" CornerRadius="20" HasShadow="False" IsClippedToBounds="True" HeightRequest="180">
+                        <Grid>
+                            <Image Source="cafe_manha.jpg" Aspect="AspectFill" />
+                            <BoxView Color="#80000000" />
+                            <VerticalStackLayout VerticalOptions="End" Padding="20">
+                                <Label Text="Café da Manhã Colonial" TextColor="White" FontAttributes="Bold" FontSize="18" />
+                                <Label Text="Frutas frescas e pães artesanais para começar o dia." TextColor="White" FontSize="12" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout x:Name="GroupLazer" Margin="0,10,0,0">
+                    <Frame BackgroundColor="White" Padding="0" CornerRadius="20" HasShadow="False" IsClippedToBounds="True" HeightRequest="180">
+                        <Grid>
+                            <Image Source="rafting.jpg" Aspect="AspectFill" />
+                            <BoxView Color="#80000000" />
+                            <VerticalStackLayout VerticalOptions="End" Padding="20">
+                                <Label Text="Rafting Radical" TextColor="White" FontAttributes="Bold" FontSize="18" />
+                                <Label Text="Aventura inesquecível nas corredeiras do Rio Jacaré." TextColor="White" FontSize="12" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout x:Name="GroupBemEstar" Margin="0,10,0,0">
+                    <Frame BackgroundColor="White" Padding="0" CornerRadius="20" HasShadow="False" IsClippedToBounds="True" HeightRequest="180">
+                        <Grid>
+                            <Image Source="massagem.jpg" Aspect="AspectFill" />
+                            <BoxView Color="#80000000" />
+                            <VerticalStackLayout VerticalOptions="End" Padding="20">
+                                <Label Text="SPA &amp; Massagem" TextColor="White" FontAttributes="Bold" FontSize="18" />
+                                <Label Text="Relaxe profundamente com nossas terapias exclusivas." TextColor="White" FontSize="12" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

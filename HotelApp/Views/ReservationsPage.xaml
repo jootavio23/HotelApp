@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HotelApp.Views.ReservationsPage"
+             BackgroundColor="#F5F4EF"
+             Title="Reservas">
+
+    <ScrollView>
+        <StackLayout Padding="30" Spacing="25">
+
+            <Label Text="Nova reserva" FontSize="32" FontAttributes="Bold" TextColor="#2D3A1F" />
+            <Label Text="Escolha suas datas e faça sua reserva." TextColor="#6E7A5F" FontSize="16" />
+
+            <Frame Padding="20" CornerRadius="15" HasShadow="True" BackgroundColor="White">
+                <VerticalStackLayout Spacing="15">
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Check-in" FontSize="12" TextColor="Gray" FontAttributes="Bold" />
+                        <DatePicker x:Name="dtpCheckIn" 
+                                    MinimumDate="2025-01-01" 
+                                    TextColor="#2D3A1F" 
+                                    Format="dd/MM/yyyy" />
+                    </VerticalStackLayout>
+
+                    <BoxView HeightRequest="1" Color="#DFDDD1" />
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Check-out" FontSize="12" TextColor="Gray" FontAttributes="Bold" />
+                        <DatePicker x:Name="dtpCheckOut" 
+                                    MinimumDate="2025-01-02" 
+                                    TextColor="#2D3A1F" 
+                                    Format="dd/MM/yyyy" />
+                    </VerticalStackLayout>
+
+                    <BoxView HeightRequest="1" Color="#DFDDD1" />
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Hóspedes" FontSize="12" TextColor="Gray" FontAttributes="Bold" />
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Entry x:Name="HospedesEntry" 
+                                   Placeholder="Ex: 2 adultos, 1 criança" 
+                                   PlaceholderColor="Silver"
+                                   TextColor="Black" 
+                                   FontSize="16"
+                                   Keyboard="Text"
+                                   BackgroundColor="Transparent" />
+                            <Label Grid.Column="1" Text="👤" VerticalOptions="Center" FontSize="20" />
+                        </Grid>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Ver disponibilidade" 
+                    HeightRequest="55" 
+                    FontSize="18" 
+                    BackgroundColor="#6B7B4E"
+                    TextColor="White"
+                    CornerRadius="15"
+                    Clicked="OnCheckAvailabilityClicked" />
+
+            <Label Text="Vantagens de reservar direto" FontAttributes="Bold" FontSize="18" Margin="0,10,0,0" TextColor="#2D3A1F" />
+            <VerticalStackLayout Spacing="12">
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="✓" TextColor="#6B7B4E" FontAttributes="Bold" FontSize="18" />
+                    <Label Text="Melhor tarifa garantida" VerticalOptions="Center" TextColor="#2D3A1F" />
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="✓" TextColor="#6B7B4E" FontAttributes="Bold" FontSize="18" />
+                    <Label Text="Café da manhã artesanal incluso" VerticalOptions="Center" TextColor="#2D3A1F" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

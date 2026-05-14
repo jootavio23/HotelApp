@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HotelApp.Views.InfoPage"
+             BackgroundColor="#F5F4EF"
+             Title="Informações">
+
+    <ScrollView>
+        <StackLayout Padding="25" Spacing="20">
+
+            <Label Text="Informações" FontSize="32" FontAttributes="Bold" TextColor="#2D3A1F" />
+            <Label Text="Tudo o que você precisa saber para uma estadia perfeita." 
+                   TextColor="#6E7A5F" FontSize="16" Margin="0,0,0,10" />
+
+            <StackLayout Spacing="12">
+
+                <Frame Style="{StaticResource CardFrame}" Padding="15">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnToggleInfo" CommandParameter="Sobre" />
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="20">
+                            <Label Grid.Column="0" Text="🔔" FontSize="22" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="Sobre o hotel" FontAttributes="Bold" FontSize="16" TextColor="#2D3A1F" />
+                                <Label Text="Conheça nossa história" FontSize="12" TextColor="Gray" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="›" FontSize="28" TextColor="#2D3A1F" VerticalOptions="Center" />
+                        </Grid>
+                        <Label x:Name="LabelSobre" IsVisible="False" TextColor="#4A4A4A" FontSize="14"
+                               Text="Somos um Hotel Pousada Ecológico no centro de Brotas num bairro residencial seguro, tranquilo e arborizado. Estamos rodeados por muita natureza, rios, cachoeiras, e sítios turísticos e aliamos tudo isso ao conforto urbano de bares, restaurantes e comércio em geral." />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Style="{StaticResource CardFrame}" Padding="15">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnToggleInfo" CommandParameter="Localizacao" />
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="20">
+                            <Label Grid.Column="0" Text="📍" FontSize="22" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="Localização" FontAttributes="Bold" FontSize="16" TextColor="#2D3A1F" />
+                                <Label Text="Como chegar até nós" FontSize="12" TextColor="Gray" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="›" FontSize="28" TextColor="#2D3A1F" VerticalOptions="Center" />
+                        </Grid>
+                        <Label x:Name="LabelLocalizacao" IsVisible="False" TextColor="#4A4A4A" FontSize="14"
+                               Text="Av. Lorival Jaubert da Silva Braga, 1750 – Brotas, SP | CEP: 17380-086" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Style="{StaticResource CardFrame}" Padding="15">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnToggleInfo" CommandParameter="Horarios" />
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="20">
+                            <Label Grid.Column="0" Text="🕒" FontSize="22" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="Horários" FontAttributes="Bold" FontSize="16" TextColor="#2D3A1F" />
+                                <Label Text="Funcionamento dos serviços" FontSize="12" TextColor="Gray" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="›" FontSize="28" TextColor="#2D3A1F" VerticalOptions="Center" />
+                        </Grid>
+                        <Label x:Name="LabelHorarios" IsVisible="False" TextColor="#4A4A4A" FontSize="14"
+                               Text="• Lei do Silêncio: 22h às 10h.&#10;• Café da Manhã: 07h30 às 09h30.&#10;• Check-in: 14h às 23h.&#10;• Check-out: 07h às 11h.&#10;• Áreas de Lazer: 10h às 22h.&#10;• Arrumação: Deixe a chave na recepção das 09h às 11h." />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Style="{StaticResource CardFrame}" Padding="15">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnToggleInfo" CommandParameter="Politicas" />
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="20">
+                            <Label Grid.Column="0" Text="📋" FontSize="22" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="Políticas" FontAttributes="Bold" FontSize="16" TextColor="#2D3A1F" />
+                                <Label Text="Regras e informações importantes" FontSize="12" TextColor="Gray" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="›" FontSize="28" TextColor="#2D3A1F" VerticalOptions="Center" />
+                        </Grid>
+                        <Label x:Name="LabelPoliticas" IsVisible="False" TextColor="#4A4A4A" FontSize="14"
+                               Text="• Bebidas: Proibido coolers nas áreas comuns. Rolha: R$45.&#10;• Som: Proibido som particular.&#10;• Toalhas: Uso exclusivo no apto. Aluguel para piscina: R$7.&#10;• Fumo: Proibido em todo o hotel (taxa de 1 diária)." />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Style="{StaticResource CardFrame}" Padding="15">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnToggleInfo" CommandParameter="Perguntas" />
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="20">
+                            <Label Grid.Column="0" Text="❓" FontSize="22" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="Perguntas frequentes" FontAttributes="Bold" FontSize="16" TextColor="#2D3A1F" />
+                                <Label Text="Dúvidas comuns" FontSize="12" TextColor="Gray" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="›" FontSize="28" TextColor="#2D3A1F" VerticalOptions="Center" />
+                        </Grid>
+                        <Label x:Name="LabelPerguntas" IsVisible="False" TextColor="#4A4A4A" FontSize="14"
+                               Text="P: Aceitam Pets? R: Não aceitamos.&#10;P: Tem estacionamento? R: Sim, gratuito para hóspedes.&#10;P: O Wi-Fi é bom? R: Sim, fibra ótica em todo o hotel." />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Style="{StaticResource CardFrame}" Padding="15">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnToggleInfo" CommandParameter="Contato" />
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="20">
+                            <Label Grid.Column="0" Text="📞" FontSize="22" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="Contato" FontAttributes="Bold" FontSize="16" TextColor="#2D3A1F" />
+                                <Label Text="Fale conosco" FontSize="12" TextColor="Gray" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="›" FontSize="28" TextColor="#2D3A1F" VerticalOptions="Center" />
+                        </Grid>
+                        <Label x:Name="LabelContato" IsVisible="False" TextColor="#4A4A4A" FontSize="14" FontAttributes="Bold"
+                               Text="Telefone: (14) 3653-8081" />
+                    </VerticalStackLayout>
+                </Frame>
+
+            </StackLayout>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

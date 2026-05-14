@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="HotelApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:HotelApp.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.NavBarIsVisible="False">
+
+    <!-- Definição de Cores da Barra Inferior -->
+    <Shell.Resources>
+        <ResourceDictionary>
+            <Style TargetType="TabBar">
+                <Setter Property="Shell.TabBarBackgroundColor" Value="White" />
+                <Setter Property="Shell.TabBarForegroundColor" Value="#2D3A1F" />
+                <!-- Cor do ícone selecionado -->
+                <Setter Property="Shell.TabBarUnselectedColor" Value="#919191" />
+                <!-- Cor do ícone não selecionado -->
+                <Setter Property="Shell.TabBarTitleColor" Value="#2D3A1F" />
+                <!-- Cor do texto selecionado -->
+            </Style>
+        </ResourceDictionary>
+    </Shell.Resources>
+
+    <!-- Barra de Abas Inferior (TabBar ) -->
+    <TabBar>
+        <Tab Title="Início">
+            <Tab.Icon>
+                <FontImageSource Glyph="🏠" FontFamily="OpenSansRegular" Color="#2D3A1F" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate local:HomePage}" />
+        </Tab>
+
+        <Tab Title="Serviços">
+            <Tab.Icon>
+                <FontImageSource Glyph="🌿" FontFamily="OpenSansRegular" Color="#2D3A1F" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate local:ServicesPage}" />
+        </Tab>
+
+        <Tab Title="Reservas">
+            <Tab.Icon>
+                <FontImageSource Glyph="📋" FontFamily="OpenSansRegular" Color="#2D3A1F" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate local:ReservationsPage}" />
+        </Tab>
+
+        <Tab Title="Info">
+            <Tab.Icon>
+                <FontImageSource Glyph="ℹ️" FontFamily="OpenSansRegular" Color="#2D3A1F" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate local:InfoPage}" />
+        </Tab>
+    </TabBar>
+
+</Shell>
